@@ -15,7 +15,7 @@ jobs:
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
           github_user_name: Sebasthianssl369
-          outputs: dist/snake.svg?palette=github-dark
+          outputs: dist/snake.svg?palette=github-dark&color_snake=%239cff00&color_dots=%230e1510,%23204114,%234c8311,%2370c800,%239cff00
       - name: Update the generated SVG
         env:
           GH_TOKEN: ${{ github.token }}

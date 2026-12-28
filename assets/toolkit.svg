@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="52" viewBox="0 0 900 52">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#78828b"/><stop offset=".4" stop-color="white"/><stop offset=".55" stop-color="#46505b"/><stop offset="1" stop-color="#edf3ff"/></linearGradient></defs>
+<path fill="#060907" d="M0 0H900V52H0Z"/>
+<path fill="#9cff00" d="M0 0H80L52 52H0Z"/>
+<text x="14" y="34" font-family="monospace" font-weight="bold" font-size="23">03</text>
+<text x="92" y="35" fill="white" font-family="Arial,sans-serif" font-weight="900" font-style="italic" letter-spacing="2" font-size="25">TOOLKIT</text>
+<g fill="none" stroke="#9cff00"><path d="M310 32H455L468 19H630L644 33H731"/><path opacity=".45" d="M350 38H459L472 25H626L640 39H753"/></g>
+<circle cx="310" cy="32" r="3" fill="#9cff00"/>
+<path fill="url(#metal)" d="M654 51Q749 41 778 0Q760 33 815 3Q769 40 886 0Q814 31 794 52Q808 31 773 37L732 52Q788 24 714 44Z"/>
+<path fill="#9cff00" d="M849 42L863 10H871L857 42ZM863 42L877 10H885L871 42Z"/>
+</svg>
