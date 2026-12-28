@@ -1,0 +1,32 @@
+name: Contribution snake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+  push:
+    paths: [".github/workflows/snake.yml"]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: Sebasthianssl369
+          outputs: dist/snake.svg?palette=github-dark
+      - name: Update the generated SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s dist/snake.svg
+          file="repos/$GITHUB_REPOSITORY/contents/snake.svg"
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/output" >/dev/null 2>&1; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/output -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          sha=$(gh api "$file?ref=output" --jq .sha 2>/dev/null || true)
+          if [[ "$sha" == "$(git hash-object dist/snake.svg)" ]]; then exit 0; fi
+          args=()
+          if [[ -n "$sha" ]]; then args+=(-f "sha=$sha"); fi
+          base64 -w0 dist/snake.svg | gh api -X PUT "$file" -f branch=output -f message="Refresh contribution snake" -F content=@- "${args[@]}" >/dev/null
